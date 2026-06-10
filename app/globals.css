@@ -6,8 +6,9 @@
   --primary: #2f855a;
   --primary-dark: #276749;
   --accent: #f2b84b;
-  --accent-light: #fef3c7;
+  --accent-light: #fff3d6;
   --border: #e5e7eb;
+  --shadow: 0 24px 70px rgba(31, 41, 51, 0.1);
 }
 
 * {
@@ -31,17 +32,21 @@ a {
 }
 
 .nav {
-  height: 82px;
-  padding: 0 7%;
+  width: min(1120px, 90%);
+  margin: 1rem auto 0;
+  height: 76px;
+  padding: 0 1.2rem 0 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(18px);
   position: sticky;
-  top: 0;
+  top: 1rem;
   z-index: 20;
-  border-bottom: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
 }
 
 .nav div {
@@ -50,13 +55,14 @@ a {
 }
 
 .nav strong {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--text);
 }
 
 .nav span {
   color: var(--primary);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 800;
 }
 
 .navBtn,
@@ -69,55 +75,71 @@ a {
   font-weight: 900;
   border: none;
   cursor: pointer;
-  box-shadow: 0 14px 36px rgba(47, 133, 90, 0.22);
+  box-shadow: 0 14px 36px rgba(47, 133, 90, 0.24);
+  transition: 0.25s ease;
+}
+
+.navBtn:hover,
+.primaryBtn:hover,
+.quote button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 45px rgba(47, 133, 90, 0.32);
 }
 
 .hero {
   min-height: 760px;
-  padding: 7%;
+  margin-top: -92px;
+  padding: 10rem 7% 7%;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.1fr 0.9fr;
   gap: 3rem;
   align-items: center;
   color: var(--text);
   background:
     radial-gradient(
-      circle at top right,
-      rgba(242, 184, 75, 0.18),
-      transparent 35%
+      circle at 85% 15%,
+      rgba(242, 184, 75, 0.22),
+      transparent 28%
     ),
     radial-gradient(
-      circle at bottom left,
-      rgba(47, 133, 90, 0.1),
-      transparent 32%
+      circle at 10% 80%,
+      rgba(47, 133, 90, 0.14),
+      transparent 30%
     ),
-    linear-gradient(135deg, #f7f3ea, #ffffff);
+    linear-gradient(135deg, #f7f3ea 0%, #fffaf1 48%, #ffffff 100%);
   overflow: hidden;
 }
 
 .heroContent {
-  max-width: 760px;
+  max-width: 780px;
 }
 
 .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   text-transform: uppercase;
   letter-spacing: 0.16em;
   color: var(--primary);
-  font-size: 0.78rem;
+  background: #eaf7ef;
+  border: 1px solid #ccebd8;
+  padding: 0.55rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
   font-weight: 900;
 }
 
 h1 {
-  font-size: clamp(2.9rem, 6vw, 6rem);
-  line-height: 0.92;
-  margin: 0.7rem 0 1.4rem;
-  letter-spacing: -0.06em;
+  font-size: clamp(3.1rem, 6.4vw, 6.4rem);
+  line-height: 0.9;
+  margin: 1rem 0 1.4rem;
+  letter-spacing: -0.07em;
 }
 
 h2 {
-  font-size: clamp(2rem, 4vw, 4rem);
-  line-height: 0.98;
-  margin: 0.6rem 0 1rem;
+  font-size: clamp(2.1rem, 4vw, 4rem);
+  line-height: 0.95;
+  margin: 0.9rem 0 1rem;
   letter-spacing: -0.05em;
 }
 
@@ -125,8 +147,8 @@ h2 {
 .split p,
 .quote p {
   color: var(--muted);
-  font-size: 1.1rem;
-  line-height: 1.7;
+  font-size: 1.12rem;
+  line-height: 1.75;
 }
 
 .heroButtons {
@@ -140,56 +162,87 @@ h2 {
   border: 1px solid var(--border);
   padding: 0.9rem 1.25rem;
   border-radius: 999px;
-  font-weight: 800;
+  font-weight: 900;
   color: var(--text);
   background: white;
+  box-shadow: 0 10px 30px rgba(31, 41, 51, 0.08);
+  transition: 0.25s ease;
+}
+
+.secondaryBtn:hover {
+  transform: translateY(-2px);
 }
 
 .note {
   font-size: 0.92rem !important;
-  color: #b7791f !important;
+  color: #9a6a12 !important;
 }
 
 .commandCard {
-  min-height: 420px;
+  min-height: 470px;
   padding: 2rem;
-  border-radius: 34px;
-  background: white;
-  border: 1px solid var(--border);
-  box-shadow: 0 40px 100px rgba(31, 41, 51, 0.12);
+  border-radius: 38px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96),
+      rgba(255, 255, 255, 0.82)
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(242, 184, 75, 0.24),
+      transparent 35%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 40px 110px rgba(31, 41, 51, 0.16);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  position: relative;
+}
+
+.commandCard::before {
+  content: "";
+  position: absolute;
+  inset: 1rem;
+  border: 1px dashed rgba(47, 133, 90, 0.22);
+  border-radius: 28px;
+  pointer-events: none;
 }
 
 .commandCard p {
   color: var(--primary);
   margin: 0;
-  font-weight: 800;
+  font-weight: 900;
+  position: relative;
 }
 
 .commandCard h3 {
   color: var(--text);
-  font-size: 3rem;
-  line-height: 1;
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  line-height: 0.95;
   margin: 1rem 0;
+  position: relative;
 }
 
 .miniStats {
   display: grid;
   gap: 0.8rem;
+  position: relative;
 }
 
 .miniStats span {
-  background: #f1f5f9;
+  background: #f8fafc;
   color: var(--text);
   padding: 1rem;
   border-radius: 18px;
-  font-weight: 800;
+  font-weight: 900;
+  border: 1px solid var(--border);
 }
 
 .process {
-  margin: -4rem 7% 0;
+  margin: -4rem auto 0;
+  width: min(1120px, 90%);
   position: relative;
   z-index: 5;
   display: grid;
@@ -199,11 +252,16 @@ h2 {
 
 .processStep {
   padding: 1.5rem;
-  border-radius: 24px;
+  border-radius: 26px;
   background: white;
   color: var(--text);
-  box-shadow: 0 20px 70px rgba(31, 41, 51, 0.12);
+  box-shadow: var(--shadow);
   border: 1px solid var(--border);
+  transition: 0.25s ease;
+}
+
+.processStep:hover {
+  transform: translateY(-6px);
 }
 
 .processStep span {
@@ -251,14 +309,27 @@ h2 {
 .reviewCard,
 .featureBox {
   padding: 2rem;
-  border-radius: 28px;
+  border-radius: 30px;
   background: #ffffff;
   text-align: left;
-  box-shadow: 0 24px 70px rgba(31, 41, 51, 0.09);
+  box-shadow: var(--shadow);
   border: 1px solid var(--border);
 }
 
 .serviceCard {
+  transition: 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.serviceCard::after {
+  content: "";
+  position: absolute;
+  inset: auto 1.5rem 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 999px 999px 0 0;
+  opacity: 0;
   transition: 0.25s ease;
 }
 
@@ -267,14 +338,18 @@ h2 {
   box-shadow: 0 30px 90px rgba(47, 133, 90, 0.16);
 }
 
+.serviceCard:hover::after {
+  opacity: 1;
+}
+
 .icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 16px;
+  width: 50px;
+  height: 50px;
+  border-radius: 18px;
   display: grid;
   place-items: center;
-  background: #dcfce7;
-  color: var(--primary);
+  background: var(--accent-light);
+  color: #9a6a12;
   font-weight: 900;
 }
 
@@ -285,7 +360,13 @@ h2 {
 
 .stats {
   padding: 5rem 7%;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(242, 184, 75, 0.26),
+      transparent 30%
+    ),
+    linear-gradient(135deg, var(--primary), var(--primary-dark));
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   text-align: center;
@@ -294,7 +375,7 @@ h2 {
 }
 
 .stats strong {
-  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-size: clamp(2.6rem, 5vw, 5rem);
   line-height: 1;
 }
 
@@ -315,6 +396,7 @@ h2 {
 .featureBox {
   color: var(--text);
   font-weight: 900;
+  background: linear-gradient(180deg, #ffffff, #fffaf1);
 }
 
 .showcase {
@@ -331,8 +413,8 @@ h2 {
 }
 
 .showcaseGrid div {
-  min-height: 340px;
-  border-radius: 32px;
+  min-height: 360px;
+  border-radius: 34px;
   background:
     linear-gradient(135deg, rgba(31, 41, 51, 0.58), rgba(47, 133, 90, 0.35)),
     #d6d3c8;
@@ -341,6 +423,7 @@ h2 {
   color: white;
   font-size: 2rem;
   font-weight: 900;
+  box-shadow: var(--shadow);
 }
 
 .soft {
@@ -360,7 +443,7 @@ h2 {
   background:
     radial-gradient(
       circle at bottom left,
-      rgba(242, 184, 75, 0.18),
+      rgba(242, 184, 75, 0.2),
       transparent 35%
     ),
     #faf8f4;
@@ -382,12 +465,17 @@ h2 {
   border-radius: 999px;
   background: #dcfce7;
   color: var(--primary-dark);
-  font-weight: 800;
+  font-weight: 900;
 }
 
 form {
   display: grid;
   gap: 1rem;
+  background: white;
+  padding: 1.2rem;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
 }
 
 input,
@@ -399,6 +487,12 @@ textarea {
   font-size: 1rem;
   color: var(--text);
   background: white;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid rgba(47, 133, 90, 0.24);
+  border-color: var(--primary);
 }
 
 textarea {
@@ -431,6 +525,8 @@ footer small {
 
   .hero {
     min-height: auto;
+    margin-top: -92px;
+    padding-top: 10rem;
   }
 
   .process {
@@ -440,10 +536,11 @@ footer small {
 
   .nav {
     height: auto;
-    padding: 1rem 5%;
+    padding: 1rem 1.2rem;
     flex-direction: column;
     gap: 1rem;
     text-align: center;
+    border-radius: 28px;
   }
 
   .hero,
@@ -451,10 +548,19 @@ footer small {
   .split,
   .showcase,
   .quote {
-    padding: 4rem 5%;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .section,
+  .split,
+  .showcase,
+  .quote {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
   }
 
   .commandCard {
-    min-height: 300px;
+    min-height: 320px;
   }
 }
