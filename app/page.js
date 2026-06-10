@@ -1,66 +1,164 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { site } from "../data/site";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <nav className="nav">
+        <div>
+          <strong>{site.businessName}</strong>
+          <span>{site.templateName}</span>
+        </div>
+
+        <a href="#quote" className="navBtn">
+          Get Quote
+        </a>
+      </nav>
+
+      <section className="hero">
+        <div className="heroContent">
+          <p className="tag">Demo Website Template</p>
+          <h1>{site.heroTitle}</h1>
+          <p>{site.heroText}</p>
+
+          <div className="heroButtons">
+            <a href="#quote" className="primaryBtn">
+              Get Free Quote
+            </a>
+            <a href="#services" className="secondaryBtn">
+              View Services
+            </a>
+          </div>
+
+          <p className="note">
+            Placeholder content only. Replace business names, phone numbers,
+            reviews, and locations.
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="commandCard">
+          <p>Business Command Center</p>
+          <h3>{site.industry}</h3>
+
+          <div className="miniStats">
+            <span>Mobile Ready</span>
+            <span>SEO Friendly</span>
+            <span>Lead Focused</span>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="process">
+        {site.process.map((step, index) => (
+          <div className="processStep" key={step}>
+            <span>0{index + 1}</span>
+            <h3>{step}</h3>
+          </div>
+        ))}
+      </section>
+
+      <section className="section" id="services">
+        <p className="tag">Services</p>
+        <h2>Show what your business does best</h2>
+
+        <div className="serviceGrid">
+          {site.services.map((service) => (
+            <div className="serviceCard" key={service.title}>
+              <div className="icon">✦</div>
+              <h3>{service.title}</h3>
+              <p>{service.text}</p>
+              <span>Learn More →</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="stats">
+        {site.stats.map((stat) => (
+          <div key={stat.label}>
+            <strong>{stat.number}</strong>
+            <p>{stat.label}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="split">
+        <div>
+          <p className="tag">Why It Works</p>
+          <h2>A website layout built to convert visitors into leads</h2>
+          <p>
+            Use this section to show why the business is trustworthy,
+            professional, and easy to contact.
+          </p>
+        </div>
+
+        <div className="featureBox">
+          {site.features.map((feature) => (
+            <p key={feature}>✓ {feature}</p>
+          ))}
+        </div>
+      </section>
+
+      <section className="showcase">
+        <p className="tag">Before & After</p>
+        <h2>Show real results with visual proof</h2>
+
+        <div className="showcaseGrid">
+          <div>
+            <span>Before</span>
+          </div>
+          <div>
+            <span>After</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="section soft">
+        <p className="tag">Reviews</p>
+        <h2>Add real customer testimonials</h2>
+
+        <div className="serviceGrid two">
+          {site.testimonials.map((review, index) => (
+            <div className="reviewCard" key={index}>
+              <div className="stars">★★★★★</div>
+              <p>“{review.text}”</p>
+              <strong>- {review.name}</strong>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="quote" id="quote">
+        <div>
+          <p className="tag">Contact</p>
+          <h2>Request a free quote</h2>
+          <p>
+            Replace this form with a real form service, booking link, or email
+            setup.
+          </p>
+
+          <div className="areas">
+            {site.areas.map((area) => (
+              <span key={area}>{area}</span>
+            ))}
+          </div>
+        </div>
+
+        <form>
+          <input placeholder="Your name" />
+          <input placeholder="Phone number" />
+          <input placeholder="Email address" />
+          <textarea placeholder="Tell us what service you need" />
+          <button type="button">Submit Request</button>
+        </form>
+      </section>
+
+      <footer>
+        <strong>{site.businessName}</strong>
+        <p>
+          {site.phone} · {site.email} · {site.serviceArea}
+        </p>
+        <small>Demo template. Replace all placeholder content.</small>
+      </footer>
+    </main>
   );
 }
